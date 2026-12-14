@@ -2001,6 +2001,7 @@ MonoBehaviour:
   closeZoneButton: {fileID: 1088284641}
   cctvCameraObject: {fileID: 3947946220510129373}
   cctvPanel: {fileID: 1935655580087194327}
+  cctvTitleText: {fileID: 0}
   indoorButton: {fileID: 4850539195246496923}
   homeButton: {fileID: 7638049617876115728}
   cctvCameras:
@@ -9959,9 +9960,9 @@ MonoBehaviour:
   m_fontSize: 24
   m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 34
+  m_fontSizeMax: 24
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512

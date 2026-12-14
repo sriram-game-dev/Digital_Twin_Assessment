@@ -122,6 +122,11 @@ public class FunctionalManager : MonoBehaviour
 
     void Update()
     {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            QuitApplication();
+        }
+
         MoveCameraSmoothly();
         HandleZoneLook360();
         MoveRoofPartsSmoothly();
@@ -172,7 +177,7 @@ public class FunctionalManager : MonoBehaviour
 
         if (refs.closeOverviewButton != null)
         {
-            refs.closeOverviewButton.onClick.AddListener(HideOverviewPanel);
+            refs.closeOverviewButton.onClick.AddListener(QuitApplication);
         }
 
         if (refs.mainTooltipButton != null)
@@ -377,17 +382,24 @@ public class FunctionalManager : MonoBehaviour
             }
         }
 
-        // Auto-find cctvTitleText on Top_Card if not assigned in Inspector
-        if (refs.cctvTitleText == null)
+        // Auto-find cctvTitleText & Close Button on Top_Card
+        Transform titleRoot = cctvZoneOverviewObj != null ? cctvZoneOverviewObj.transform
+            : (refs.cctvPanel != null ? refs.cctvPanel.transform : null);
+        if (titleRoot != null)
         {
-            Transform titleRoot = cctvZoneOverviewObj != null ? cctvZoneOverviewObj.transform
-                : (refs.cctvPanel != null ? refs.cctvPanel.transform : null);
-            if (titleRoot != null)
+            Transform topCard = titleRoot.Find("Top_Card");
+            if (topCard != null)
             {
-                Transform topCard = titleRoot.Find("Top_Card");
-                if (topCard != null)
+                if (refs.cctvTitleText == null)
                 {
                     refs.cctvTitleText = topCard.GetComponentInChildren<TMP_Text>(true);
+                }
+
+                Transform closeObj = topCard.Find("Close Button");
+                if (closeObj != null)
+                {
+                    Button closeBtn = closeObj.GetComponent<Button>();
+                    if (closeBtn != null) closeBtn.onClick.AddListener(QuitApplication);
                 }
             }
         }
@@ -723,5 +735,15 @@ public class FunctionalManager : MonoBehaviour
         {
             refs.cctvTitleText.text = title;
         }
+    }
+
+    public void QuitApplication()
+    {
+        Debug.Log("Closing Application...");
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }
